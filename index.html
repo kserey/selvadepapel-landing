@@ -6,64 +6,54 @@
     <title>Selva de Papel | Papelería Artesanal, Cuadernos e Ilustración</title>
     <meta name="description" content="Papelería ilustrada y temática hecha a mano en Santiago de Chile. Cuadernos artesanales, stickers troquelados, marcapáginas magnéticos, accesorios en mostacillas y pins.">
     
+    <!-- Favicon usando tu icono cuadrado -->
+    <link rel="icon" type="image/png" href="img/logo-cuadrado.png">
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Google Fonts: Fraunces (Editorial/Botánica) & Plus Jakarta Sans (Moderna/Limpia) -->
+    <!-- Google Fonts: Amatic SC (Identidad secundaria) + Fraunces & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Configuración de colores y tipografías personalizadas en Tailwind -->
+    <!-- Configuración de paleta oficial de Selva de Papel -->
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        forest: {
-                            DEFAULT: '#1B362D',
-                            light: '#2A4E42',
-                            dark: '#11241E',
+                        selva: {
+                            dark: '#013832',     /* Verde profundo oficial */
+                            forest: '#387B5C',   /* Verde bosque oficial */
+                            sage: '#CFD8BA',     /* Verde salvia claro oficial */
+                            terracotta: '#C56A19', /* Terracota / naranjo tostado oficial */
+                            terracottaHover: '#A85610',
                         },
                         paper: {
-                            DEFAULT: '#F9F6F0',
-                            warm: '#F1ECE1',
-                            card: '#FFFFFF',
-                        },
-                        terracotta: {
-                            DEFAULT: '#C86D51',
-                            hover: '#B25A3F',
-                            light: '#F4E4DF',
-                        },
-                        gold: {
-                            DEFAULT: '#D4A359',
-                            light: '#F7EFE1',
+                            DEFAULT: '#FAF9F5',
+                            warm: '#F2F4EC',
                         },
                         ink: {
-                            DEFAULT: '#26231F',
-                            muted: '#5C574F',
+                            DEFAULT: '#162420',
+                            muted: '#4A5D56',
                         }
                     },
                     fontFamily: {
+                        display: ['"Amatic SC"', 'cursive'],
                         serif: ['Fraunces', 'Georgia', 'serif'],
-                        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
 
-    <!-- Estilos mínimos auxiliares para animaciones de scroll y textura sutil de papel -->
     <style>
-        .paper-texture {
-            background-image: radial-gradient(#1B362D 0.45px, transparent 0.45px);
-            background-size: 24px 24px;
-            background-color: #F9F6F0;
-        }
         .reveal {
             opacity: 0;
-            transform: translateY(20px);
-            transition: all 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+            transform: translateY(18px);
+            transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .reveal.active {
             opacity: 1;
@@ -71,42 +61,47 @@
         }
     </style>
 </head>
-<body class="bg-paper text-ink font-sans antialiased selection:bg-terracotta selection:text-white overflow-x-hidden">
+<body class="bg-paper text-ink font-sans antialiased selection:bg-selva-terracotta selection:text-white overflow-x-hidden">
 
     <!-- ==========================================
          1. HEADER / BARRA DE NAVEGACIÓN
     =========================================== -->
-    <header class="sticky top-0 z-40 bg-paper/90 backdrop-blur-md border-b border-forest/10 transition-all">
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-selva-dark/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <!-- Logo / Nombre de Marca -->
-            <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <div class="w-10 h-10 rounded-2xl bg-forest text-paper flex items-center justify-center shadow-sm group-hover:bg-terracotta transition-colors duration-300">
-                    <!-- Icono SVG Botánico -->
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
-                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
-                    </svg>
-                </div>
-                <div>
-                    <span class="font-serif font-bold text-xl sm:text-2xl tracking-tight text-forest block leading-none">Selva de Papel</span>
-                    <span class="text-[11px] uppercase tracking-widest text-ink-muted font-medium">Santiago • Chile</span>
+            
+            <!-- Logo Oficial Horizontal (ruta: img/logo-horizontal.png) -->
+            <a href="#" class="flex items-center gap-3 focus:outline-none group">
+                <img src="img/logo-horizontal.png" 
+                     alt="Selva de Papel" 
+                     class="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                     onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');">
+                
+                <!-- Fallback textual por si aún no subes img/logo-horizontal.png -->
+                <div id="logo-fallback" class="hidden flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-selva-dark text-selva-sage flex items-center justify-center font-display text-2xl font-bold">
+                        SP
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-3xl tracking-wide text-selva-dark block leading-none">SELVA DE PAPEL</span>
+                        <span class="text-[10px] uppercase tracking-widest text-selva-forest font-semibold">Papelería & Artesanía</span>
+                    </div>
                 </div>
             </a>
 
             <!-- Navegación Desktop -->
             <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-ink-muted">
-                <a href="#que-hacemos" class="hover:text-forest transition-colors">Qué hacemos</a>
-                <a href="#ferias" class="hover:text-forest transition-colors">Ferias & Online</a>
-                <a href="#sobre-nosotros" class="hover:text-forest transition-colors">El Taller</a>
+                <a href="#que-hacemos" class="hover:text-selva-dark transition-colors">Qué hacemos</a>
+                <a href="#ferias" class="hover:text-selva-dark transition-colors">Ferias & Online</a>
+                <a href="#sobre-nosotros" class="hover:text-selva-dark transition-colors">El Taller</a>
             </nav>
 
             <!-- Botón Principal hacia Instagram -->
-            <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link
-               class="inline-flex items-center gap-2 bg-forest hover:bg-terracotta text-paper font-medium text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow transition-all duration-300 transform hover:-translate-y-0.5">
+            <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2 bg-selva-dark hover:bg-selva-terracotta text-white font-medium text-sm px-5 py-2.5 rounded-full shadow-sm transition-all duration-300">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
                     <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                 </svg>
-                <span>Ver Instagram</span>
+                <span>@selvadepapel_</span>
             </a>
         </div>
     </header>
@@ -115,39 +110,39 @@
          2. SECCIÓN HERO (PROPUESTA DE VALOR)
     =========================================== -->
     <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 overflow-hidden">
-        <!-- Decoración botánica de fondo -->
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-forest/10 rounded-full blur-3xl pointer-events-none"></div>
+        <!-- Decoración sutil con colores de marca -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-selva-sage/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 bg-selva-forest/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
                 <!-- Texto Principal -->
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold-light border border-gold/30 text-forest text-xs font-semibold tracking-wide uppercase">
-                        <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
-                        Hecho a mano con amor e ilustración
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-selva-sage/45 border border-selva-forest/20 text-selva-dark text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-selva-terracotta"></span>
+                        Papelería artesanal & accesorios • Santiago
                     </div>
 
-                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-forest leading-[1.12] tracking-tight">
-                        Papelería ilustrada, cuadernos y pequeños tesoros <span class="italic font-normal text-terracotta">hechos a mano.</span>
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-selva-dark leading-[1.12] tracking-tight">
+                        Cuadernos ilustrados, stickers y accesorios <span class="italic font-normal text-selva-terracotta">hechos a mano.</span>
                     </h1>
 
                     <p class="text-base sm:text-lg text-ink-muted leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                        Creamos cuadernos anillados y cosidos artesanalmente, stickers troquelados, marcapáginas magnéticos, pins y joyería tejida en mostacillas inspirados en la <strong class="text-forest font-semibold">naturaleza, fantasía, anime y cultura pop</strong>.
+                        Creamos libretas anilladas y cosidas artesanalmente, stickers troquelados, marcapáginas magnéticos, joyería tejida en mostacillas y pins inspirados en la <strong class="text-selva-dark font-semibold">naturaleza, fantasía, literatura y cultura pop</strong>.
                     </p>
 
                     <!-- Botones de Acción -->
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link
-                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-terracotta hover:bg-terracotta-hover text-white font-semibold px-7 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300">
+                        <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-selva-terracotta hover:bg-selva-terracottaHover text-white font-semibold px-7 py-4 rounded-2xl shadow-md hover:shadow-lg transition-all duration-300">
                             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                                 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
                             </svg>
-                            <span>Explorar catálogo en <span data-ig-handle>@selvadepapel</span></span>
+                            <span>Explorar catálogo en @selvadepapel_</span>
                         </a>
                         <a href="#que-hacemos"
-                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-paper-warm hover:bg-forest/10 text-forest font-semibold px-7 py-4 rounded-2xl border border-forest/15 transition-colors">
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-selva-sage/40 hover:bg-selva-sage/70 text-selva-dark font-semibold px-7 py-4 rounded-2xl border border-selva-forest/20 transition-colors">
                             <span>Ver creaciones</span>
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
@@ -157,40 +152,38 @@
 
                     <!-- Etiquetas temáticas -->
                     <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-2 text-xs text-ink-muted">
-                        <span class="font-medium text-forest">Universos:</span>
-                        <span class="px-3 py-1 rounded-full bg-white border border-forest/10">🌿 Botánica & Naturaleza</span>
-                        <span class="px-3 py-1 rounded-full bg-white border border-forest/10">✨ Fantasía & Magia</span>
-                        <span class="px-3 py-1 rounded-full bg-white border border-forest/10">🎌 Anime & Cultura Pop</span>
+                        <span class="font-semibold text-selva-dark">Temáticas:</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-selva-forest/15">🌿 Botánica & Naturaleza</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-selva-forest/15">📖 Literatura & Fantasía</span>
+                        <span class="px-3 py-1 rounded-full bg-white border border-selva-forest/15">✨ Anime & Cultura Pop</span>
                     </div>
                 </div>
 
-                <!-- Composición Visual (Collage Artesanal) -->
+                <!-- Imagen Principal del Hero (ruta: img/hero-principal.jpg) -->
                 <div class="lg:col-span-5 relative">
                     <div class="relative mx-auto max-w-md">
-                        <!-- Tarjeta Principal -->
-                        <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-paper-warm aspect-[4/5] relative group">
-                            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=800&q=80" 
-                                 onerror="this.src='https://placehold.co/800x1000/1B362D/F9F6F0?text=Cuadernos+Artesanales'"
+                        <div class="rounded-3xl overflow-hidden shadow-xl border-4 border-white bg-selva-sage/30 aspect-[4/5] relative group">
+                            <img src="img/hero-principal.jpg" 
+                                 onerror="this.src='https://placehold.co/800x1000/013832/CFD8BA?text=Guardar+foto+en%0Aimg/hero-principal.jpg'"
                                  alt="Cuadernos artesanales y papelería Selva de Papel" 
                                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
-                            <div class="absolute inset-0 bg-gradient-to-t from-forest/80 via-transparent to-transparent flex items-end p-6">
+                            <div class="absolute inset-0 bg-gradient-to-t from-selva-dark/85 via-transparent to-transparent flex items-end p-6">
                                 <div class="text-white">
-                                    <p class="font-serif text-xl font-semibold">Encuadernación & Ilustración</p>
-                                    <p class="text-xs text-paper/80 mt-1">Piezas únicas diseñadas y ensambladas en nuestro taller.</p>
+                                    <p class="font-display text-3xl tracking-wide text-selva-sage">Hecho en nuestro taller</p>
+                                    <p class="text-xs text-white/90 mt-0.5">Encuadernación artesanal, ilustración y accesorios únicos.</p>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Tarjeta Flotante Secundaria -->
-                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-lg border border-forest/10 max-w-[240px]">
-                            <div class="w-12 h-12 rounded-xl bg-terracotta-light text-terracotta flex items-center justify-center shrink-0">
-                                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
-                                </svg>
-                            </div>
+                        <!-- Sello / Icono de marca flotante (ruta: img/logo-cuadrado.png) -->
+                        <div class="hidden sm:flex items-center gap-3 absolute -bottom-6 -left-6 bg-white p-3.5 rounded-2xl shadow-lg border border-selva-forest/15 max-w-[250px]">
+                            <img src="img/logo-cuadrado.png" 
+                                 alt="Isotipo Selva de Papel" 
+                                 class="w-12 h-12 rounded-xl object-contain bg-selva-sage/25 p-1 shrink-0"
+                                 onerror="this.style.display='none'">
                             <div>
-                                <p class="text-xs font-bold text-forest">Ediciones Limitadas</p>
-                                <p class="text-[11px] text-ink-muted leading-snug">Stock disponible en historias destacadas de IG.</p>
+                                <p class="text-xs font-bold text-selva-dark">Stock Actualizado</p>
+                                <p class="text-[11px] text-ink-muted leading-snug">Revisa nuestras historias destacadas en Instagram.</p>
                             </div>
                         </div>
                     </div>
@@ -203,76 +196,76 @@
     <!-- ==========================================
          3. VITRINA / CATÁLOGO VISUAL ("QUÉ HACEMOS")
     =========================================== -->
-    <section id="que-hacemos" class="py-20 bg-paper-warm/70 border-y border-forest/10">
+    <section id="que-hacemos" class="py-20 bg-paper-warm border-y border-selva-dark/10">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             
             <!-- Encabezado de Sección -->
             <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                <span class="text-terracotta font-semibold text-xs uppercase tracking-widest">Nuestra Vitrina</span>
-                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-forest mt-2">¿Qué creamos en Selva de Papel?</h2>
+                <span class="font-display text-2xl tracking-wider text-selva-terracotta font-bold">Nuestra Vitrina</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-selva-dark mt-1">¿Qué creamos en Selva de Papel?</h2>
                 <p class="text-ink-muted mt-3 text-sm sm:text-base">
-                    Explora nuestras líneas principales de productos artesanales. Todo el catálogo con precios y disponibilidad actualizada se encuentra en nuestro Instagram.
+                    Conoce nuestras líneas de productos. Para ver diseños disponibles, precios y ediciones de temporada, visítanos en Instagram.
                 </p>
             </div>
 
-            <!-- Filtros Interactivos Ligeros -->
+            <!-- Filtros Interactivos -->
             <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 reveal" id="filter-buttons">
-                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-forest text-paper shadow-sm">
+                <button data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-sm font-medium transition-all bg-selva-dark text-white shadow-sm">
                     Todo el taller
                 </button>
-                <button data-filter="cuadernos" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-forest border border-forest/10">
+                <button data-filter="cuadernos" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-selva-dark border border-selva-forest/15">
                     Cuadernos
                 </button>
-                <button data-filter="papeleria" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-forest border border-forest/10">
+                <button data-filter="papeleria" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-selva-dark border border-selva-forest/15">
                     Stickers & Papelería
                 </button>
-                <button data-filter="accesorios" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-forest border border-forest/10">
+                <button data-filter="accesorios" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-selva-dark border border-selva-forest/15">
                     Mostacillas & Pins
                 </button>
-                <button data-filter="pedidos" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-forest border border-forest/10">
+                <button data-filter="pedidos" class="filter-btn px-4 py-2 rounded-full text-sm font-medium transition-all bg-white text-ink-muted hover:text-selva-dark border border-selva-forest/15">
                     Personalizados
                 </button>
             </div>
 
-            <!-- Grid de Categorías / Productos -->
+            <!-- Grid de Categorías -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="catalog-grid">
                 
                 <!-- Categoría 1: Cuadernos Artesanales -->
-                <article data-category="cuadernos" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-forest/10 transition-all duration-300 flex flex-col reveal">
-                    <div class="relative h-64 overflow-hidden bg-paper-warm">
-                        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80" 
-                             onerror="this.src='https://placehold.co/800x500/2A4E42/F9F6F0?text=Cuadernos+Artesanales'"
-                             alt="Cuadernos Artesanales anillados y cosidos" 
+                <article data-category="cuadernos" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-selva-forest/15 transition-all duration-300 flex flex-col reveal">
+                    <div class="relative h-64 overflow-hidden bg-selva-sage/30">
+                        <img src="img/cat-cuadernos.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/387B5C/FFFFFF?text=Foto:+img/cat-cuadernos.jpg'"
+                             alt="Libretas Wire-O, B5 tapa dura y cosidas a mano" 
                              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 left-4 bg-forest/90 backdrop-blur-sm text-paper text-xs font-medium px-3 py-1 rounded-full">
+                        <span class="absolute top-4 left-4 bg-selva-dark/90 backdrop-blur-sm text-selva-sage text-xs font-semibold px-3 py-1 rounded-full">
                             Encuadernación
                         </span>
                     </div>
                     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-forest">Cuadernos Artesanales</h3>
+                            <h3 class="font-serif text-2xl font-bold text-selva-dark">Libretas & Cuadernos</h3>
                             <p class="text-ink-muted text-sm mt-2 leading-relaxed">
-                                Diseñados para acompañarte en tus apuntes, dibujos o diarios de lectura. Cuidamos cada detalle desde la ilustración de portada hasta el gramaje del papel.
+                                Diseñados para acompañarte en tus apuntes, dibujos o lecturas. Cuidamos cada detalle desde las guardas e ilustración de portada hasta el papel interior.
                             </p>
                             <ul class="mt-4 space-y-2 text-sm text-ink">
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Cuadernos anillados Wire-O metálico
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Libretas anilladas Wire-O metálico
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Formato tapa dura B5 laminada resistente
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Cuadernos tapa dura formato B5 laminados
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Encuadernación cosida artesanal (apertura plana)
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Libretas cosidas a mano en cuero y papel kraft
                                 </li>
                             </ul>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-forest/10 flex items-center justify-between">
+                        <div class="mt-6 pt-4 border-t border-selva-forest/10 flex items-center justify-between">
                             <span class="text-xs font-medium text-ink-muted">Diseños botánicos y temáticos</span>
-                            <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link
-                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-forest transition-colors">
+                            <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-selva-terracotta hover:text-selva-dark transition-colors">
                                 <span>Consultar modelos</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -283,41 +276,41 @@
                 </article>
 
                 <!-- Categoría 2: Papelería & Stickers -->
-                <article data-category="papeleria" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-forest/10 transition-all duration-300 flex flex-col reveal">
-                    <div class="relative h-64 overflow-hidden bg-paper-warm">
-                        <img src="https://images.unsplash.com/photo-1589998059171-988d887df646?auto=format&fit=crop&w=800&q=80" 
-                             onerror="this.src='https://placehold.co/800x500/C86D51/FFFFFF?text=Papeleria+y+Stickers'"
-                             alt="Stickers troquelados y marcapáginas magnéticos" 
+                <article data-category="papeleria" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-selva-forest/15 transition-all duration-300 flex flex-col reveal">
+                    <div class="relative h-64 overflow-hidden bg-selva-sage/30">
+                        <img src="img/cat-papeleria.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/C56A19/FFFFFF?text=Foto:+img/cat-papeleria.jpg'"
+                             alt="Stickers troquelados, marcapáginas magnéticos y chapitas" 
                              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 left-4 bg-terracotta/95 backdrop-blur-sm text-white text-xs font-medium px-3 py-1 rounded-full">
+                        <span class="absolute top-4 left-4 bg-selva-terracotta text-white text-xs font-semibold px-3 py-1 rounded-full">
                             Ilustración
                         </span>
                     </div>
                     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-forest">Papelería & Stickers</h3>
+                            <h3 class="font-serif text-2xl font-bold text-selva-dark">Stickers & Papelería</h3>
                             <p class="text-ink-muted text-sm mt-2 leading-relaxed">
-                                Ilustraciones originales convertidas en pequeños detalles coleccionables para tus libros, planners, termos o computadores.
+                                Pequeños detalles coleccionables para personalizar tus libros, planners, termos o notebooks con tus personajes y universos favoritos.
                             </p>
                             <ul class="mt-4 space-y-2 text-sm text-ink">
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Stickers troquelados laminados de alta resistencia
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Stickers troquelados laminados de alta durabilidad
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Marcapáginas magnéticos que no dañan tus hojas
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Marcapáginas magnéticos que cuidan tus páginas
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
                                     Imanes decorativos y chapitas ilustradas
                                 </li>
                             </ul>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-forest/10 flex items-center justify-between">
+                        <div class="mt-6 pt-4 border-t border-selva-forest/10 flex items-center justify-between">
                             <span class="text-xs font-medium text-ink-muted">Packs y unidades sueltas</span>
-                            <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link
-                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-forest transition-colors">
+                            <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-selva-terracotta hover:text-selva-dark transition-colors">
                                 <span>Ver colección en IG</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -328,41 +321,41 @@
                 </article>
 
                 <!-- Categoría 3: Accesorios & Pins -->
-                <article data-category="accesorios" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-forest/10 transition-all duration-300 flex flex-col reveal">
-                    <div class="relative h-64 overflow-hidden bg-paper-warm">
-                        <img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=800&q=80" 
-                             onerror="this.src='https://placehold.co/800x500/D4A359/1B362D?text=Accesorios+y+Pins'"
-                             alt="Accesorios tejidos en mostacillas y pins" 
+                <article data-category="accesorios" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-selva-forest/15 transition-all duration-300 flex flex-col reveal">
+                    <div class="relative h-64 overflow-hidden bg-selva-sage/30">
+                        <img src="img/cat-accesorios.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/013832/CFD8BA?text=Foto:+img/cat-accesorios.jpg'"
+                             alt="Accesorios en mostacillas y pins" 
                              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 left-4 bg-gold text-forest text-xs font-bold px-3 py-1 rounded-full">
-                            Hecho a mano
+                        <span class="absolute top-4 left-4 bg-selva-sage text-selva-dark text-xs font-bold px-3 py-1 rounded-full">
+                            Accesorios
                         </span>
                     </div>
                     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-forest">Accesorios & Pins</h3>
+                            <h3 class="font-serif text-2xl font-bold text-selva-dark">Mostacillas & Pins</h3>
                             <p class="text-ink-muted text-sm mt-2 leading-relaxed">
-                                Joyería textil cuenta por cuenta y pins para darle identidad a tus mochilas, chaquetas o estuches.
+                                Bisutería tejida cuenta por cuenta y una cuidada selección de pins para darle personalidad a tus mochilas, chaquetas o estuches.
                             </p>
                             <ul class="mt-4 space-y-2 text-sm text-ink">
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
                                     Aros y pulseras tejidos a mano en mostacillas
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Diseños geométricos, florales y de fantasía
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Pins hechos a mano con dijes y resina UV
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Pins ilustrados con acabado brillante en resina
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Pins metálicos y esmaltados de cultura pop y anime
                                 </li>
                             </ul>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-forest/10 flex items-center justify-between">
-                            <span class="text-xs font-medium text-ink-muted">Piezas delicadas y ligeras</span>
-                            <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link
-                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-forest transition-colors">
+                        <div class="mt-6 pt-4 border-t border-selva-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-medium text-ink-muted">Diseños ligeros y coleccionables</span>
+                            <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-selva-terracotta hover:text-selva-dark transition-colors">
                                 <span>Pedir por DM</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -373,41 +366,41 @@
                 </article>
 
                 <!-- Categoría 4: Pedidos Personalizados & Ferias -->
-                <article data-category="pedidos" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-forest/10 transition-all duration-300 flex flex-col reveal">
-                    <div class="relative h-64 overflow-hidden bg-paper-warm">
-                        <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=800&q=80" 
-                             onerror="this.src='https://placehold.co/800x500/1B362D/D4A359?text=Pedidos+Personalizados'"
+                <article data-category="pedidos" class="catalog-card bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-md border border-selva-forest/15 transition-all duration-300 flex flex-col reveal">
+                    <div class="relative h-64 overflow-hidden bg-selva-sage/30">
+                        <img src="img/cat-personalizados.jpg" 
+                             onerror="this.src='https://placehold.co/800x500/387B5C/CFD8BA?text=Foto:+img/cat-personalizados.jpg'"
                              alt="Pedidos personalizados y toppers 3D" 
                              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
-                        <span class="absolute top-4 left-4 bg-forest/90 backdrop-blur-sm text-paper text-xs font-medium px-3 py-1 rounded-full">
+                        <span class="absolute top-4 left-4 bg-selva-dark/90 backdrop-blur-sm text-selva-sage text-xs font-semibold px-3 py-1 rounded-full">
                             A medida
                         </span>
                     </div>
                     <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
                         <div>
-                            <h3 class="font-serif text-2xl font-bold text-forest">Pedidos Personalizados & Ferias</h3>
+                            <h3 class="font-serif text-2xl font-bold text-selva-dark">Personalizados & Toppers 3D</h3>
                             <p class="text-ink-muted text-sm mt-2 leading-relaxed">
-                                ¿Buscas un regalo especial o decoración temática? Trabajamos ideas a pedido y participamos activamente en encuentros de diseño local.
+                                ¿Buscas un regalo especial o decoración temática para celebrar? Creamos piezas a pedido con las temáticas que más te gusten.
                             </p>
                             <ul class="mt-4 space-y-2 text-sm text-ink">
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Cuadernos y regalos personalizados con nombre o temática
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Toppers 3D multicapa en papel para tortas y eventos
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Toppers 3D en capas de papel para tortas y celebraciones
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Cuadernos y sets personalizados con nombre o temática
                                 </li>
                                 <li class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-terracotta"></span>
-                                    Presencia en ferias de ilustración y diseño en Santiago
+                                    <span class="w-1.5 h-1.5 rounded-full bg-selva-terracotta"></span>
+                                    Participación en ferias de artesanía y diseño en Santiago
                                 </li>
                             </ul>
                         </div>
-                        <div class="mt-6 pt-4 border-t border-forest/10 flex items-center justify-between">
-                            <span class="text-xs font-medium text-ink-muted">Cotizaciones vía mensaje directo</span>
-                            <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link
-                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-terracotta hover:text-forest transition-colors">
+                        <div class="mt-6 pt-4 border-t border-selva-forest/10 flex items-center justify-between">
+                            <span class="text-xs font-medium text-ink-muted">Cotizaciones por mensaje o correo</span>
+                            <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 text-sm font-semibold text-selva-terracotta hover:text-selva-dark transition-colors">
                                 <span>Cotizar tu idea</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
@@ -426,63 +419,65 @@
     =========================================== -->
     <section id="ferias" class="py-20 relative">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="bg-forest text-paper rounded-[2rem] p-8 sm:p-12 lg:p-16 shadow-xl relative overflow-hidden">
-                <!-- Círculos decorativos -->
-                <div class="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-forest-light/60 pointer-events-none"></div>
-                <div class="absolute right-20 -top-20 w-56 h-56 rounded-full bg-terracotta/20 blur-2xl pointer-events-none"></div>
+            <div class="bg-selva-dark text-white rounded-[2rem] p-8 sm:p-12 lg:p-16 shadow-xl relative overflow-hidden">
+                <!-- Círculos decorativos en verde bosque y terracota -->
+                <div class="absolute -right-16 -bottom-16 w-72 h-72 rounded-full bg-selva-forest/40 pointer-events-none"></div>
+                <div class="absolute right-20 -top-20 w-56 h-56 rounded-full bg-selva-terracotta/25 blur-2xl pointer-events-none"></div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center relative z-10">
                     
-                    <!-- Columna Izquierda: Agenda de Ferias (Editable) -->
+                    <!-- Columna Izquierda: Ferias y Envíos -->
                     <div class="lg:col-span-7 space-y-6">
-                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-gold text-xs font-semibold uppercase tracking-wider">
-                            📍 Santiago de Chile
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-selva-sage text-xs font-semibold uppercase tracking-wider">
+                            📍 Santiago de Chile • Envíos a todo el país
                         </div>
                         <h2 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">
                             Encuéntranos en Ferias y en nuestra tienda online
                         </h2>
-                        <p class="text-paper/80 text-sm sm:text-base leading-relaxed">
-                            Nos encanta conocernos en persona y mostrar las texturas de nuestros papeles y mostacillas. También realizamos envíos a todo Chile y entregas en metro coordinadas por Instagram.
+                        <p class="text-selva-sage/90 text-sm sm:text-base leading-relaxed">
+                            Nos encanta compartir en persona y que puedas ver de cerca las texturas de nuestros cuadernos, stickers y accesorios. También realizamos entregas en metro y envíos a todo Chile.
                         </p>
 
-                        <!-- Tarjeta de Próxima Feria (Fácil de editar en HTML o desde el panel rápido) -->
-                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 sm:p-6">
-                            <div class="flex items-start justify-between gap-4">
+                        <!-- Tarjeta de Feria Destacada -->
+                        <div class="bg-white/10 backdrop-blur-sm border border-selva-sage/25 rounded-2xl p-5 sm:p-6">
+                            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                                 <div>
-                                    <span class="text-xs font-bold uppercase tracking-wider text-gold">Próxima Fecha Confirmada</span>
-                                    <h3 id="fair-title" class="font-serif text-xl font-bold text-white mt-1">
-                                        Feria de Ilustración & Diseño Botánico
+                                    <span class="text-xs font-bold uppercase tracking-wider text-selva-sage">Agenda de Ferias</span>
+                                    <h3 class="font-serif text-xl font-bold text-white mt-1">
+                                        Feria de Navidad • Estado con Alameda
                                     </h3>
-                                    <p id="fair-details" class="text-sm text-paper/85 mt-1">
-                                        Sábado 19 y Domingo 20 de Diciembre • 11:00 a 19:30 hrs • Barrio Italia, Providencia
+                                    <p class="text-sm text-white/85 mt-1">
+                                        7 al 17 de Diciembre • Paseo Estado esq. Alameda, Santiago Centro
                                     </p>
                                 </div>
-                                <span class="shrink-0 bg-terracotta text-white text-xs font-bold px-3 py-1.5 rounded-xl">
-                                    Entrada Liberada
+                                <span class="self-start shrink-0 bg-selva-terracotta text-white text-xs font-bold px-3 py-1.5 rounded-xl">
+                                    Stand Selva de Papel
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Columna Derecha: Llamado a la acción central hacia Instagram -->
+                    <!-- Columna Derecha: Llamado a la acción hacia Instagram -->
                     <div class="lg:col-span-5">
                         <div class="bg-paper text-ink rounded-3xl p-7 sm:p-8 shadow-lg text-center space-y-5">
-                            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-gold via-terracotta to-forest text-white flex items-center justify-center shadow-md">
-                                <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
-                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-                                </svg>
+                            <div class="w-16 h-16 mx-auto rounded-2xl bg-selva-sage/40 border border-selva-forest/20 flex items-center justify-center p-2">
+                                <img src="img/logo-cuadrado.png" 
+                                     alt="Selva de Papel" 
+                                     class="w-full h-full object-contain"
+                                     onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+                                <span class="hidden font-display text-3xl font-bold text-selva-dark">SP</span>
                             </div>
                             
                             <div>
-                                <h3 class="font-serif text-2xl font-bold text-forest">Nuestra vitrina principal</h3>
+                                <h3 class="font-serif text-2xl font-bold text-selva-dark">Nuestra vitrina principal</h3>
                                 <p class="text-sm text-ink-muted mt-2">
-                                    Gestionamos todas nuestras ventas, novedades, stock disponible y pedidos personalizados directamente por Instagram.
+                                    Publicamos nuestras novedades, fechas de ferias, stock disponible y pedidos personalizados directamente en Instagram.
                                 </p>
                             </div>
 
-                            <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link
-                               class="w-full inline-flex items-center justify-center gap-2 bg-forest hover:bg-terracotta text-white font-semibold py-4 px-6 rounded-2xl shadow-md transition-all duration-300">
-                                <span>Ir a <span data-ig-handle>@selvadepapel</span></span>
+                            <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer"
+                               class="w-full inline-flex items-center justify-center gap-2 bg-selva-dark hover:bg-selva-terracotta text-white font-semibold py-4 px-6 rounded-2xl shadow-md transition-all duration-300">
+                                <span>Ir a @selvadepapel_</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
                                 </svg>
@@ -504,142 +499,83 @@
     =========================================== -->
     <section id="sobre-nosotros" class="pb-20">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-            <div class="inline-block p-3 rounded-2xl bg-paper-warm text-forest mb-4">
-                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                </svg>
-            </div>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-forest">Cada pieza cuenta una historia</h2>
+            <span class="font-display text-2xl font-bold tracking-wider text-selva-forest">Sobre el taller</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-selva-dark mt-1">Cada pieza tiene dedicación artesanal</h2>
             <p class="text-ink-muted mt-3 text-sm sm:text-base leading-relaxed">
-                En <strong>Selva de Papel</strong> creemos en el valor de lo hecho sin prisa. Desde cortar y coser los pliegos de un cuaderno hasta tejer cada mostacilla o ilustrar un sticker, buscamos crear objetos cotidianos que despierten tu imaginación y acompañen tus días.
+                En <strong>Selva de Papel</strong> mezclamos el oficio de la encuadernación, el corte de precisión, la resina UV y el tejido en mostacillas con las historias y personajes que nos inspiran. Creamos objetos cotidianos pensados para acompañarte o convertirse en un regalo con sentido.
             </p>
         </div>
     </section>
 
     <!-- ==========================================
-         6. FOOTER & HERRAMIENTA RÁPIDA DE EDICIÓN
+         6. FOOTER
     =========================================== -->
-    <footer class="bg-paper-warm border-t border-forest/10 pt-12 pb-8">
+    <footer class="bg-selva-dark text-selva-sage pt-12 pb-8">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-forest/10">
-                <!-- Marca -->
-                <div class="text-center md:text-left">
-                    <span class="font-serif font-bold text-xl text-forest">Selva de Papel</span>
-                    <p class="text-xs text-ink-muted mt-1">selvadepapel.cl • Papelería ilustrada y artesanía desde Santiago, Chile.</p>
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+                
+                <!-- Marca y Contacto -->
+                <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+                    <img src="img/logo-cuadrado.png" 
+                         alt="Logo Selva de Papel" 
+                         class="w-12 h-12 rounded-xl bg-white/95 p-1.5 object-contain"
+                         onerror="this.style.display='none'">
+                    <div>
+                        <span class="font-display font-bold text-3xl tracking-wide text-white block leading-none">SELVA DE PAPEL</span>
+                        <p class="text-xs text-selva-sage/85 mt-1">
+                            Santiago, Chile • <a href="mailto:contacto.selvadepapel@gmail.com" class="underline hover:text-white">contacto.selvadepapel@gmail.com</a>
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Enlaces Rápidos -->
-                <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium text-ink-muted">
-                    <a href="#que-hacemos" class="hover:text-forest transition-colors">Catálogo</a>
-                    <a href="#ferias" class="hover:text-forest transition-colors">Próximas Ferias</a>
-                    <a href="https://instagram.com/selvadepapel" target="_blank" rel="noopener noreferrer" data-ig-link class="text-terracotta hover:text-forest font-semibold transition-colors">
-                        Instagram (<span data-ig-handle>@selvadepapel</span>)
+                <div class="flex flex-wrap items-center justify-center gap-6 text-sm font-medium">
+                    <a href="#que-hacemos" class="hover:text-white transition-colors">Catálogo</a>
+                    <a href="#ferias" class="hover:text-white transition-colors">Ferias & Online</a>
+                    <a href="https://instagram.com/selvadepapel_" target="_blank" rel="noopener noreferrer" 
+                       class="bg-selva-terracotta hover:bg-selva-terracottaHover text-white px-4 py-2 rounded-full font-semibold transition-colors">
+                        Instagram @selvadepapel_
                     </a>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ink-muted">
-                <p>© <span id="year"></span> Selva de Papel. Todos los derechos reservados.</p>
-                
-                <!-- Botón discreto para el dueño del sitio (instrucciones y vista previa rápida) -->
-                <button id="open-guide-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-forest hover:text-white border border-forest/15 text-forest font-medium transition-colors">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <span>Guía rápida para editar y publicar</span>
-                </button>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-selva-sage/70">
+                <p>© <span id="year"></span> Selva de Papel (selvadepapel.cl). Todos los derechos reservados.</p>
+                <p>Papelería ilustrada, encuadernación y accesorios.</p>
             </div>
         </div>
     </footer>
 
     <!-- ==========================================
-         MODAL: INSTRUCCIONES Y PERSONALIZACIÓN RÁPIDA
-    =========================================== -->
-    <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-forest-dark/70 backdrop-blur-sm">
-        <div class="bg-paper rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-forest/15 relative max-h-[90vh] overflow-y-auto">
-            <button id="close-guide-btn" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-paper-warm hover:bg-forest hover:text-white flex items-center justify-center text-ink transition-colors">
-                ✕
-            </button>
-
-            <h3 class="font-serif text-2xl font-bold text-forest">Personalizar y Publicar</h3>
-            <p class="text-xs text-ink-muted mt-1">
-                Prueba aquí tus datos en vivo o sigue los pasos para dejarlos fijos antes de subir este archivo <code class="bg-paper-warm px-1.5 py-0.5 rounded text-forest font-semibold">index.html</code>.
-            </p>
-
-            <!-- Prueba en vivo en el navegador -->
-            <div class="mt-5 space-y-3 bg-white p-4 rounded-2xl border border-forest/10">
-                <p class="text-xs font-bold uppercase tracking-wider text-terracotta">Vista previa rápida (en esta sesión)</p>
-                
-                <div>
-                    <label class="block text-xs font-medium text-ink mb-1">Usuario de Instagram (sin @)</label>
-                    <input type="text" id="input-ig-user" value="selvadepapel" class="w-full px-3 py-2 text-sm rounded-xl border border-forest/20 focus:outline-none focus:border-forest">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-ink mb-1">Nombre de próxima feria</label>
-                    <input type="text" id="input-fair-title" value="Feria de Ilustración & Diseño Botánico" class="w-full px-3 py-2 text-sm rounded-xl border border-forest/20 focus:outline-none focus:border-forest">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-medium text-ink mb-1">Fecha, horario y lugar</label>
-                    <input type="text" id="input-fair-details" value="Sábado 19 y Domingo 20 de Diciembre • 11:00 a 19:30 hrs • Barrio Italia, Providencia" class="w-full px-3 py-2 text-sm rounded-xl border border-forest/20 focus:outline-none focus:border-forest">
-                </div>
-
-                <button id="apply-preview-btn" class="w-full py-2.5 bg-forest hover:bg-terracotta text-white text-sm font-semibold rounded-xl transition-colors">
-                    Aplicar cambios en la vista previa
-                </button>
-            </div>
-
-            <!-- Instrucciones para subir a hosting -->
-            <div class="mt-5 space-y-2.5 text-xs text-ink-muted leading-relaxed">
-                <p class="font-bold text-forest text-sm">¿Cómo dejarlo permanente y subirlo?</p>
-                <ol class="list-decimal list-inside space-y-1.5">
-                    <li>Abre este archivo <code class="text-forest font-semibold">index.html</code> con cualquier editor de texto (Bloc de notas, VS Code).</li>
-                    <li>Usa <strong>Buscar y Reemplazar</strong> (<kbd class="bg-paper-warm px-1 rounded">Ctrl+H</kbd>) para cambiar <code class="text-terracotta">selvadepapel</code> por tu usuario exacto de Instagram si es distinto (ej. <code class="text-forest">selvadepapel.cl</code>).</li>
-                    <li>Para poner tus propias fotos, reemplaza las URLs de las etiquetas <code class="text-forest">&lt;img src="..."&gt;</code> por tus imágenes (puedes guardarlas en una carpeta <code class="text-forest">img/</code> junto al archivo).</li>
-                    <li>Sube la carpeta a <strong>Netlify Drop</strong> (arrastrar y soltar) o <strong>GitHub Pages</strong> y apunta los DNS de <code class="text-forest">selvadepapel.cl</code> desde NIC Chile.</li>
-                </ol>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==========================================
-         JAVASCRIPT: INTERACTIVIDAD Y ANIMACIONES
+         JAVASCRIPT: FILTROS Y ANIMACIONES
     =========================================== -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // 1. Año actual en el footer
+            // Año actual en el footer
             document.getElementById('year').textContent = new Date().getFullYear();
 
-            // 2. Filtros interactivos de la vitrina ("Qué hacemos")
+            // Filtros interactivos de la vitrina
             const filterButtons = document.querySelectorAll('.filter-btn');
             const catalogCards = document.querySelectorAll('.catalog-card');
 
             filterButtons.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    // Actualizar estado visual de botones
                     filterButtons.forEach(b => {
-                        b.classList.remove('bg-forest', 'text-paper', 'shadow-sm');
+                        b.classList.remove('bg-selva-dark', 'text-white', 'shadow-sm');
                         b.classList.add('bg-white', 'text-ink-muted');
                     });
                     btn.classList.remove('bg-white', 'text-ink-muted');
-                    btn.classList.add('bg-forest', 'text-paper', 'shadow-sm');
+                    btn.classList.add('bg-selva-dark', 'text-white', 'shadow-sm');
 
-                    // Filtrar tarjetas
                     const selected = btn.getAttribute('data-filter');
                     catalogCards.forEach(card => {
                         const category = card.getAttribute('data-category');
-                        if (selected === 'all' || selected === category) {
-                            card.style.display = 'flex';
-                        } else {
-                            card.style.display = 'none';
-                        }
+                        card.style.display = (selected === 'all' || selected === category) ? 'flex' : 'none';
                     });
                 });
             });
 
-            // 3. Animaciones sutiles al hacer scroll (Intersection Observer)
+            // Animaciones sutiles al hacer scroll
             const reveals = document.querySelectorAll('.reveal');
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
@@ -651,50 +587,6 @@
             }, { threshold: 0.12 });
 
             reveals.forEach(el => observer.observe(el));
-
-            // 4. Lógica del Modal de Configuración y Guía Rápida
-            const modal = document.getElementById('guide-modal');
-            const openBtn = document.getElementById('open-guide-btn');
-            const closeBtn = document.getElementById('close-guide-btn');
-            const applyBtn = document.getElementById('apply-preview-btn');
-
-            openBtn.addEventListener('click', () => {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            });
-
-            const closeModal = () => {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            };
-
-            closeBtn.addEventListener('click', closeModal);
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) closeModal();
-            });
-
-            // Aplicar cambios en vivo para probar cómo se ve
-            applyBtn.addEventListener('click', () => {
-                const rawUser = document.getElementById('input-ig-user').value.trim().replace(/^@/, '') || 'selvadepapel';
-                const fairTitle = document.getElementById('input-fair-title').value.trim();
-                const fairDetails = document.getElementById('input-fair-details').value.trim();
-
-                // Actualizar todos los enlaces de Instagram en la página
-                document.querySelectorAll('[data-ig-link]').forEach(link => {
-                    link.href = `https://instagram.com/${rawUser}`;
-                });
-
-                // Actualizar todos los textos @usuario
-                document.querySelectorAll('[data-ig-handle]').forEach(span => {
-                    span.textContent = `@${rawUser}`;
-                });
-
-                // Actualizar info de feria
-                if (fairTitle) document.getElementById('fair-title').textContent = fairTitle;
-                if (fairDetails) document.getElementById('fair-details').textContent = fairDetails;
-
-                closeModal();
-            });
         });
     </script>
 </body>
